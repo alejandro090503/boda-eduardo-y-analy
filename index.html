@@ -136,7 +136,7 @@ section{position:relative;isolation:isolate}
 /* ─────── F · UBICACIÓN ─────── */
 .reveal{height:230vh}
 .reveal .st{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.reveal .ph{position:absolute;inset:0;background:url(img/f9.webp) 50% 50%/cover;transform:scale(var(--s,1.12));
+.reveal .ph{position:absolute;inset:0;background:url(img/lugar.webp) 50% 50%/cover;transform:scale(var(--s,1.12));
   -webkit-mask-image:linear-gradient(180deg,transparent calc(var(--t,46%) - 4%),#000 calc(var(--t,46%) + 2%),#000 calc(100% - var(--t,46%) - 2%),transparent calc(100% - var(--t,46%) + 4%));
           mask-image:linear-gradient(180deg,transparent calc(var(--t,46%) - 4%),#000 calc(var(--t,46%) + 2%),#000 calc(100% - var(--t,46%) - 2%),transparent calc(100% - var(--t,46%) + 4%))}
 .reveal .lit{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 50% at 50% 50%,rgba(255,236,200,.35),transparent 70%);mix-blend-mode:soft-light;opacity:var(--eo,1)}
@@ -604,7 +604,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
       var rr=diag.getBoundingClientRect();dst.style.setProperty('--ft',cl(1-(-rr.top)/(innerHeight*.5)).toFixed(3));dst.style.setProperty('--fb',cl(1-(rr.bottom-innerHeight)/(innerHeight*.5)).toFixed(3));
     }
     if(vis(rvSec)){var fp=reduce?1:prog(rvSec),o=ease(cl((fp-.08)/.55));rv.style.setProperty('--t',(46*(1-o)).toFixed(2)+'%');rv.style.setProperty('--s',(1.12-.12*o).toFixed(3));
-      rv.style.setProperty('--eo',(o<.98?1:0)*(1-cl((o-.85)/.15)));rv.style.setProperty('--po',1-cl(o/.25));rv.style.setProperty('--io',cl((fp-.6)/.14))}
+      rv.style.setProperty('--eo',(o<.98?1:0)*(1-cl((o-.85)/.15)));rv.style.setProperty('--po',1-cl(o/.55));rv.style.setProperty('--io',cl((fp-.6)/.14))}
     if(vis(iti)){var r=iti.getBoundingClientRect(),m=reduce?1:cl((innerHeight*.75-r.top)/(r.height));ip+=(m-ip)*.12;iti.style.setProperty('--p',ip.toFixed(4));iti.style.setProperty('--ho',ip>.01&&ip<.995?1:0);
       itiRows.forEach(function(row){var c=(row.offsetTop+row.offsetHeight/2)/iti.offsetHeight;row.classList.toggle('lit',ip>=c-.02)})}
     }
