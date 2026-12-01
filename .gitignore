@@ -1,0 +1,5 @@
+.vercel
+_src/
+_base/
+node_modules/
+.playwright-mcp/
