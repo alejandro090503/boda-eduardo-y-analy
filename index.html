@@ -100,10 +100,13 @@ section{position:relative;isolation:isolate}
 .flare{position:absolute;left:50%;bottom:26%;width:240px;height:240px;margin:0 0 -120px -120px;z-index:3;background:url(img/flare-oro.webp) center/contain no-repeat;mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity 1.8s ease 1.9s}
 #portada.on .flare{opacity:.6;animation:fl 7s ease-in-out infinite}
 @keyframes fl{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
-#portada .sheen{position:absolute;left:0;right:0;bottom:30%;height:200px;z-index:4;pointer-events:none;mix-blend-mode:overlay;opacity:0;
-  background:linear-gradient(100deg,transparent 35%,rgba(255,248,230,.85) 50%,transparent 65%) 0 0/250% 100% no-repeat}
-#portada.on .sheen{animation:sheen 2.6s cubic-bezier(.5,0,.3,1) 2.4s both}
-@keyframes sheen{0%{opacity:1;background-position:160% 0}92%{opacity:1;background-position:-50% 0}100%{opacity:0;background-position:-60% 0}}
+/* brillo final: solo dentro de las letras (texto recortado), letra por letra */
+#portada .ch,#portada .amp{position:relative}
+#portada .ch::after,#portada .amp::after{content:attr(data-c);position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,250,235,0) 30%,rgba(255,250,235,.95) 50%,rgba(255,250,235,0) 70%) 150% 0/300% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#portada.on .ch::after,#portada.on .amp::after{animation:sheenL 1.2s ease-in-out calc(3.2s + var(--i,0)*.07s) both}
+@keyframes sheenL{from{background-position:150% 0}to{background-position:-50% 0}}
 #portada .desliza{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;text-align:center;font:500 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--cafe);opacity:.8}
 #portada .desliza::after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(var(--gold-deep),transparent);animation:baja 2.2s ease-in-out infinite}
 @keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -356,9 +359,9 @@ body.listo .flot{opacity:1;pointer-events:auto}
     <div class="ph"><i></i></div><div class="shade"></div>
     <div class="names">
       <span class="nos">¡Nos casamos!</span>
-      <h1 class="nm lp-glints">Eduardo</h1><span class="amp">&amp;</span><h1 class="nm lp-glints">Analy</h1>
+      <h1 class="nm lp-glints">Eduardo</h1><span class="amp" data-c="&amp;" style="--i:6.5">&amp;</span><h1 class="nm lp-glints">Analy</h1>
     </div>
-    <div class="sheen"></div><div class="flare"></div><div class="horizon"></div><canvas class="dust"></canvas>
+    <div class="flare"></div><div class="horizon"></div><canvas class="dust"></canvas>
     <div class="lp-flare" data-x="80%" data-y="16%" data-s=".8"></div>
     <div class="date"><span class="d">19 · Diciembre · 2026</span><span class="eyebrow">Halachó · Yucatán</span></div>
     <div class="desliza">Desliza</div>
@@ -592,7 +595,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   /* A · letras que enfocan */
   var hero=$('#portada');
   $$('#portada .nm').forEach(function(h,j){var t=h.textContent;h.textContent='';h.setAttribute('aria-label',t);
-    t.split('').forEach(function(ch,i){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=ch;s.style.setProperty('--i',i+j*7);h.appendChild(s)})});
+    t.split('').forEach(function(ch,i){var s=document.createElement('span');s.className='ch';s.setAttribute('data-c',ch);s.setAttribute('aria-hidden','true');s.textContent=ch;s.style.setProperty('--i',i+j*7);h.appendChild(s)})});
   if(reduce)hero.classList.add('on');
   var hPh=$('#portada .ph'),hNames=$('#portada .names'),hDate=$('#portada .date');
 
