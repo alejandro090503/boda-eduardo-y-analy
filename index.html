@@ -331,7 +331,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
   -webkit-mask-composite:destination-in;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
 #bienvenida{--fdo:url(img/fondo-1.webp);--fo:.55}
-#procesion{--fdo:url(img/fondo-2.webp);--fo:.5}
+#ubicacion{--fdo:url(img/fondo-2.webp);--fo:.5}
 #itinerario{--fdo:url(img/fondo-3.webp);--fo:.36}
 #vestimenta{--fdo:url(img/papel-bordado.webp);--fo:.7}
 #regalos{--fdo:url(img/fondo-4.webp);--fo:.38}
@@ -339,6 +339,36 @@ body.listo .flot{opacity:1;pointer-events:auto}
 #pie{--fdo:url(img/fondo-5.webp);--fo:.5}
 #pie.fdo::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
 .guirnalda{width:min(78%,360px);margin:0 auto 18px;opacity:.9}
+
+/* ─────── ajustes 1-dic (portada halo, ubicaciones, itinerario, vestimenta) ─────── */
+#portada .names::before{content:"";position:absolute;left:50%;top:48%;width:min(118%,560px);height:165%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(38,20,8,.66),rgba(38,20,8,.42) 48%,rgba(38,20,8,0) 100%);opacity:0;transition:opacity 1.6s ease .2s}
+#portada .names::after{content:"";position:absolute;left:50%;top:48%;width:min(100%,480px);height:120%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(242,210,122,.22),rgba(242,210,122,.08) 55%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity 2s ease 1s}
+#portada.on .names::before,#portada.on .names::after{opacity:1}
+#portada .date::before{content:"";position:absolute;left:50%;top:50%;width:min(96%,420px);height:230%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(38,20,8,.6),rgba(38,20,8,0))}
+#portada .nos,#portada .date .eyebrow{text-shadow:0 1px 12px rgba(38,20,8,.85),0 0 2px rgba(38,20,8,.6)}
+#portada .date .d{text-shadow:0 1px 14px rgba(38,20,8,.9)}
+#ubicacion .procesion{margin-top:30px}
+#ubicacion .procesion+.procesion{margin-top:26px}
+.lugar-foto{position:relative;margin:-8px -6px 18px;aspect-ratio:4/3;overflow:hidden}
+.lugar-foto img{width:100%;height:100%;object-fit:cover}
+.lugar-foto::after{content:"";position:absolute;inset:6px;border:1px solid rgba(247,231,206,.7);pointer-events:none}
+.iti::after{content:"";position:absolute;left:-14%;right:-14%;top:-12%;bottom:-12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 44% at 50% 50%,rgba(242,210,122,.42),rgba(242,210,122,.14) 55%,transparent 75%);opacity:0;transform:scale(.25);transition:opacity 1.2s ease,transform 2s cubic-bezier(.16,.84,.24,1)}
+.iti.fin::after{opacity:1;transform:none}
+.iti-row{position:relative}
+.iti-row::before{content:"";position:absolute;left:-6%;right:-6%;top:6%;bottom:6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(48% 50% at 50% 50%,rgba(255,236,186,.55),transparent 72%);opacity:0;transform:scale(.6);transition:opacity 1.2s ease,transform 1.6s ease}
+.iti.fin .iti-row::before{opacity:1;transform:none}
+.iti.fin .iti-row:nth-of-type(1)::before{transition-delay:.15s}.iti.fin .iti-row:nth-of-type(2)::before{transition-delay:.35s}.iti.fin .iti-row:nth-of-type(3)::before{transition-delay:.55s}
+.iti.fin .iti-row .e{text-shadow:0 0 16px rgba(242,210,122,.55);transition:text-shadow 1.2s ease .4s}
+#itinerario.fin .title{filter:drop-shadow(0 0 14px rgba(232,199,106,.55));transition:filter 1.4s ease .3s}
+.dc{gap:10px;max-width:480px;align-items:end}
+.dc-fig{height:clamp(250px,70vw,330px);display:flex;align-items:flex-end;justify-content:center}
+.dc-fig img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(74,44,23,.2))}
+.dc h4{margin-top:18px}
 </style>
 </head>
 <body class="locked">
@@ -381,25 +411,22 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- F · UBICACIÓN: el lugar se abre con filo de luz -->
-  <section id="ubicacion" class="reveal">
-    <div class="st" id="rv">
-      <div class="pre"><div class="eyebrow">Ceremonia civil y recepción</div><h2 class="title">El lugar</h2></div>
-      <div class="ph"></div><div class="lit"></div><div class="edge t"></div><div class="edge b"></div>
-      <div class="info">
-        <div class="eyebrow">Ceremonia civil · 6:00 pm</div>
-        <b>Malacan Villa</b>
-        <p class="data">Calle 15, Barrio Mejorada<br>Halachó, Yucatán</p>
-        <a class="btn" href="https://www.google.com/maps/place/Malacan+Villa.,+C.+15,+Mejorada,+97830+Halach%C3%B3,+Yuc./data=!4m2!3m1!1s0x85f883fad3583c09:0x24f37438340a45f5" target="_blank" rel="noopener">Ver ubicación</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="procesion" class="sec pad fdo" style="padding-top:20px">
+  <section id="ubicacion" class="sec pad fdo">
+    <div class="eyebrow">Dónde</div>
+    <h2 class="title">Ubicaciones</h2>
     <div class="procesion lev">
       <div class="eyebrow">5:30 pm</div>
       <b>Salida de procesión de la Novia</b>
       <p class="data">Calle 20 #71B, San José<br>Halachó, Yucatán</p>
       <a class="btn" href="https://www.google.com/maps/place/C.+20+71B,+San+Jos%C3%A9,+97830+Halach%C3%B3,+Yuc./data=!4m6!3m5!1s0x85f884843157efcd:0x98ecbce78c2cc597!7e2!8m2!3d20.480899!4d-90.0814441" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+    <div class="procesion lev" style="animation-delay:-3s">
+      <div class="lugar-foto"><img src="img/lugar.webp" alt="Malacan Villa" loading="eager"></div>
+      <div class="eyebrow">Ceremonia civil · 6:00 pm</div>
+      <div class="eyebrow" style="margin-top:6px">Recepción · 6:45 pm</div>
+      <b>Malacan Villa</b>
+      <p class="data">Calle 15, Barrio Mejorada<br>Halachó, Yucatán</p>
+      <a class="btn" href="https://www.google.com/maps/place/Malacan+Villa.,+C.+15,+Mejorada,+97830+Halach%C3%B3,+Yuc./data=!4m2!3m1!1s0x85f883fad3583c09:0x24f37438340a45f5" target="_blank" rel="noopener">Ver ubicación</a>
     </div>
   </section>
 
@@ -422,8 +449,8 @@ body.listo .flot{opacity:1;pointer-events:auto}
     <h2 class="title">Código de Vestimenta</h2>
     <p class="tema">Temática Yucateca</p>
     <div class="dc">
-      <div><div class="dc-medal lev"><img src="img/dress/hipil.webp" alt="Hipil o blusa bordada yucateca" onerror="this.style.display='none'"></div><h4>Damas</h4><p>Vestido o Blusa</p></div>
-      <div><div class="dc-medal lev" style="animation-delay:-2.2s"><img src="img/dress/guayabera.webp" alt="Guayabera" onerror="this.style.display='none'"></div><h4>Caballeros</h4><p>Guayabera</p></div>
+      <div><div class="dc-fig lev"><img src="img/dress/hipil.webp" alt="Hipil o blusa bordada yucateca" onerror="this.style.display='none'"></div><h4>Damas</h4><p>Vestido o Blusa</p></div>
+      <div><div class="dc-fig lev" style="animation-delay:-2.2s"><img src="img/dress/guayabera.webp" alt="Guayabera" onerror="this.style.display='none'"></div><h4>Caballeros</h4><p>Guayabera</p></div>
     </div>
     <p class="txt" style="margin-top:28px">Con el cariño de siempre, solicitamos respetuosamente no utilizar el color blanco, tanto en damas y caballeros, reservados para los protagonistas de esta celebración.</p>
     <div class="no-blanco"><i></i>Blanco reservado</div>
@@ -533,7 +560,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
 <button id="vinilo" class="flot" type="button" aria-label="Música"><span class="disco"></span><span class="aguja"></span></button>
 <nav id="menu" aria-label="Secciones">
   <button class="x" type="button" aria-label="Cerrar menú">&times;</button>
-  <a href="#bienvenida">Bienvenida</a><a href="#ubicacion">El lugar</a><a href="#itinerario">Itinerario</a><a href="#vestimenta">Código de vestimenta</a>
+  <a href="#bienvenida">Bienvenida</a><a href="#ubicacion">Ubicaciones</a><a href="#itinerario">Itinerario</a><a href="#vestimenta">Código de vestimenta</a>
   <a href="#galeria">Galería</a><a href="#regalos">Regalos</a><a href="#confirmacion">Confirmación</a><a href="#album">Álbum</a>
   <span class="filete"></span>
 </nav>
@@ -606,7 +633,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
     rig.appendChild(rw);rows.push(rw)});
   var diag=$('#galeria'),dst=$('#dst'),dttl=$('#dttl'),dP=0,dPrev=0,skew=0;
   /* F */
-  var rvSec=$('#ubicacion'),rv=$('#rv');
+  var rv=$('#rv'),rvSec=rv&&$('#ubicacion');
   /* itinerario */
   var iti=$('#iti'),itiRows=$$('.iti-row',iti),ip=0;
 
@@ -624,10 +651,10 @@ body.listo .flot{opacity:1;pointer-events:auto}
       /* el papel entra y sale difuminado dentro de la sección: arriba al inicio, abajo al final */
       var rr=diag.getBoundingClientRect();dst.style.setProperty('--ft',cl(1-(-rr.top)/(innerHeight*.5)).toFixed(3));dst.style.setProperty('--fb',cl(1-(rr.bottom-innerHeight)/(innerHeight*.5)).toFixed(3));
     }
-    if(vis(rvSec)){var fp=reduce?1:prog(rvSec),o=ease(cl((fp-.08)/.55));rv.style.setProperty('--t',(46*(1-o)).toFixed(2)+'%');rv.style.setProperty('--s',(1.12-.12*o).toFixed(3));
+    if(rvSec&&vis(rvSec)){var fp=reduce?1:prog(rvSec),o=ease(cl((fp-.08)/.55));rv.style.setProperty('--t',(46*(1-o)).toFixed(2)+'%');rv.style.setProperty('--s',(1.12-.12*o).toFixed(3));
       rv.style.setProperty('--eo',(o<.98?1:0)*(1-cl((o-.85)/.15)));rv.style.setProperty('--po',1-cl(o/.55));rv.style.setProperty('--io',cl((fp-.6)/.14))}
     if(vis(iti)){var r=iti.getBoundingClientRect(),m=reduce?1:cl((innerHeight*.75-r.top)/(r.height));ip+=(m-ip)*.12;iti.style.setProperty('--p',ip.toFixed(4));iti.style.setProperty('--ho',ip>.01&&ip<.995?1:0);
-      itiRows.forEach(function(row){var c=(row.offsetTop+row.offsetHeight/2)/iti.offsetHeight;row.classList.toggle('lit',ip>=c-.02)})}
+      itiRows.forEach(function(row){var c=(row.offsetTop+row.offsetHeight/2)/iti.offsetHeight;row.classList.toggle('lit',ip>=c-.02)});if(ip>.985&&!iti.classList.contains('fin')){iti.classList.add('fin');$('#itinerario').classList.add('fin')}}
     }
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
