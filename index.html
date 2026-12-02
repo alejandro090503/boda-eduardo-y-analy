@@ -433,6 +433,15 @@ body.listo .flot{opacity:1;pointer-events:auto}
 .iti-ico{display:block;width:62px;height:62px;object-fit:contain;margin:0 0 8px;filter:drop-shadow(0 6px 8px rgba(74,44,23,.18))}
 .iti-row:nth-child(even) .iti-ico{margin-left:auto}
 .iti.fin .iti-ico{filter:drop-shadow(0 0 12px rgba(242,210,122,.75))}
+
+/* íconos del itinerario: movimiento sutil, cada uno a su manera */
+.iti-ico{will-change:transform}
+.iti-ico[src*="farol"]{transform-origin:50% 0;animation:icoPendulo 3.8s ease-in-out infinite}
+.iti-ico[src*="acta"]{animation:icoLevita 4.6s ease-in-out infinite -1.2s}
+.iti-ico[src*="copas"]{transform-origin:50% 90%;animation:icoBrindis 3.4s ease-in-out infinite -.6s}
+@keyframes icoPendulo{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes icoLevita{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes icoBrindis{0%,100%{transform:rotate(-4deg) translateY(0)}40%{transform:rotate(4deg) translateY(-3px)}70%{transform:rotate(-1deg) translateY(-5px)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
