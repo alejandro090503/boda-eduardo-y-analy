@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eduardo &amp; Analy · ¡Nos casamos!">
 <meta property="og:description" content="Sábado 19 de diciembre de 2026 · Malacan Villa, Halachó, Yucatán">
-<meta property="og:image" content="https://boda-eduardo-y-analy.vercel.app/img/og.jpg">
+<meta property="og:image" content="https://boda-eduardo-y-analy.vercel.app/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5ECDA">
@@ -56,23 +56,16 @@ section{position:relative;isolation:isolate}
 .greca i:last-child{transform:scaleX(-1)}
 .greca svg{width:46px;height:24px;flex:none}
 
-/* ─────── SOBRE (placeholder hasta que llegue el video de Flow) ─────── */
-#sobre{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--paper) url(img/papel.webp) 0 0/768px;transition:opacity 1.1s ease,visibility 0s linear 1.1s;cursor:pointer}
+/* ─────── SOBRE (imagen + video de Flow) ─────── */
+#sobre{position:fixed;inset:0;z-index:10000;background:#EFE4CF;transition:opacity 1s ease,visibility 0s linear 1s;cursor:pointer;overflow:hidden}
 #sobre.abierto{opacity:0;visibility:hidden;pointer-events:none}
-#sobre .env{position:relative;width:min(82vw,360px);aspect-ratio:1.42;background:linear-gradient(160deg,#FBF4E6,#EFE0C4);border-radius:4px;
-  box-shadow:0 30px 60px -28px rgba(74,44,23,.55),inset 0 0 0 1px rgba(153,101,21,.25)}
-#sobre .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#F3E6CC,#E9D7B5);clip-path:polygon(0 0,100% 0,50% 100%);
-  filter:drop-shadow(0 6px 6px rgba(74,44,23,.18));transform-origin:50% 0;transition:transform 1s cubic-bezier(.6,0,.3,1)}
-#sobre.abriendo .flap{transform:rotateX(180deg)}
-#sobre .borde{position:absolute;inset:9px;border:1px solid rgba(153,101,21,.35);pointer-events:none}
-#sobre .sello{position:absolute;left:50%;top:62%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#F2D27A 0%,#D4AF37 38%,#996515 78%,#6E4510 100%);
-  box-shadow:0 6px 16px rgba(74,44,23,.4),inset 0 0 0 5px rgba(122,79,14,.35),inset 0 0 0 7px rgba(255,236,180,.35)}
-#sobre .sello span{font:600 25px/1 var(--serif);color:#5A3A0E;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,240,200,.6)}
-#sobre .hint{position:absolute;left:0;right:0;bottom:max(9vh,60px);text-align:center}
-#sobre .hint .nm{font:600 30px/1.1 var(--serif);margin-bottom:10px}
-#sobre .hint .eyebrow{animation:respira 2.6s ease-in-out infinite}
-@keyframes respira{0%,100%{opacity:.55}50%{opacity:1}}
+#sobre video,#sobre .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sobre .poster{transition:opacity .35s ease}
+#sobre.abriendo .poster{opacity:0}
+#sobre .hint{position:absolute;left:0;right:0;bottom:max(7vh,46px);text-align:center;transition:opacity .4s ease}
+#sobre.abriendo .hint{opacity:0}
+#sobre .hint .eyebrow{display:inline-block;padding:9px 18px;background:rgba(245,236,218,.82);border:1px solid rgba(153,101,21,.35);animation:respira 2.6s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.6}50%{opacity:1}}
 
 /* ─────── A · PORTADA ─────── */
 #portada{height:100svh;min-height:640px;max-height:940px;overflow:hidden;background:transparent}
@@ -298,7 +291,7 @@ section{position:relative;isolation:isolate}
 #pie{padding:80px 0 150px;text-align:center;overflow:hidden}
 #pie .nm{font:600 44px/1.1 var(--serif);margin:12px 0;color:var(--gold-deep)}
 #pie .nm .y{font:500 34px var(--amp)}
-#pie .credito{margin-top:46px;font:500 12px/1.6 var(--sans);letter-spacing:.14em;color:var(--ink-soft);opacity:.75}
+#pie .credito{margin-top:46px;font:600 12px/1.6 var(--sans);letter-spacing:.14em;color:var(--cafe);opacity:1;text-shadow:0 1px 6px rgba(245,236,218,.9)}
 #pie .credito a{text-decoration:none;border-bottom:1px solid rgba(153,101,21,.4)}
 #pie .lp-caida{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
@@ -328,14 +321,30 @@ body.listo .flot{opacity:1;pointer-events:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ch,#portada .amp,#portada .date,#portada .nos,#portada .dust{opacity:1!important;filter:none!important;transform:none!important}
 }
+
+/* ─────── FONDOS DE SECCIÓN (ilustración 2D, receta ::before + doble máscara) ─────── */
+.fdo{overflow:hidden}
+.fdo::before{content:"";position:absolute;inset:-2px;z-index:-2;pointer-events:none;background:var(--fdo) center/cover no-repeat;opacity:var(--fo,.5);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:destination-in;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+#bienvenida{--fdo:url(img/fondo-1.webp);--fo:.55}
+#procesion{--fdo:url(img/fondo-2.webp);--fo:.5}
+#itinerario{--fdo:url(img/fondo-3.webp);--fo:.36}
+#vestimenta{--fdo:url(img/papel-bordado.webp);--fo:.7}
+#regalos{--fdo:url(img/fondo-4.webp);--fo:.38}
+#album{--fdo:url(img/fondo-4.webp);--fo:.38}
+#pie{--fdo:url(img/fondo-5.webp);--fo:.5}
+#pie.fdo::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 100%)}
+.guirnalda{width:min(78%,360px);margin:0 auto 18px;opacity:.9}
 </style>
 </head>
 <body class="locked">
 
-<!-- SOBRE · placeholder limpio (se reemplaza por el video de Flow: img/sobre.mp4) -->
+<!-- SOBRE · video de Flow (img/sobre.mp4) con portada fija -->
 <div id="sobre" role="button" aria-label="Abrir invitación" tabindex="0">
-  <div class="env"><div class="flap"></div><div class="borde"></div><div class="sello"><span>E&amp;A</span></div></div>
-  <div class="hint"><div class="nm foil">Eduardo &amp; Analy</div><div class="eyebrow">Toca para abrir</div></div>
+  <video id="sobreVid" src="img/sobre.mp4" poster="img/sobre.webp" muted playsinline preload="auto"></video>
+  <img class="poster" src="img/sobre.webp" alt="">
+  <div class="hint"><div class="eyebrow">Toca el sello para abrir</div></div>
 </div>
 
 <audio id="bgAudio" preload="none" loop><source src="assets/cancion.mp3" type="audio/mpeg"></audio>
@@ -356,7 +365,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- BIENVENIDA -->
-  <section id="bienvenida" class="sec pad">
+  <section id="bienvenida" class="sec pad fdo">
     <img class="adorno r" src="img/flor-1.webp" alt="" style="top:-40px;width:62%" onerror="this.remove()">
     <div class="eyebrow">¡Nos casamos!</div>
     <div class="greca" aria-hidden="true"><i></i><svg viewBox="0 0 46 24"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7A4F0E"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#7A4F0E"/></linearGradient></defs><path d="M23 2l5 5-5 5-5-5zM23 12l5 5-5 5-5-5zM13 12l5-5 5 5-5 5zM33 12l-5-5-5 5 5 5zM4 12h7M35 12h7" fill="none" stroke="url(#gg)" stroke-width="1.6"/><rect x="21" y="10" width="4" height="4" fill="#B8202B" transform="rotate(45 23 12)"/></svg><i></i></div>
@@ -382,7 +391,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
     </div>
   </section>
 
-  <section id="procesion" class="sec pad" style="padding-top:20px">
+  <section id="procesion" class="sec pad fdo" style="padding-top:20px">
     <div class="procesion lev">
       <div class="eyebrow">5:30 pm</div>
       <b>Salida de procesión de la Novia</b>
@@ -392,7 +401,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- ITINERARIO -->
-  <section id="itinerario" class="sec pad">
+  <section id="itinerario" class="sec pad fdo">
     <img class="adorno l" src="img/flor-2.webp" alt="" style="top:10%;width:60%" onerror="this.remove()">
     <div class="eyebrow">Programa</div>
     <h2 class="title">Itinerario</h2>
@@ -405,7 +414,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- VESTIMENTA -->
-  <section id="vestimenta" class="sec pad">
+  <section id="vestimenta" class="sec pad fdo">
     <div class="eyebrow">Dress code</div>
     <h2 class="title">Código de Vestimenta</h2>
     <p class="tema">Temática Yucateca</p>
@@ -428,7 +437,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- REGALOS -->
-  <section id="regalos" class="sec pad">
+  <section id="regalos" class="sec pad fdo">
     <img class="adorno r" src="img/flor-3.webp" alt="" style="bottom:-30px;width:58%" onerror="this.remove()">
     <div class="eyebrow">Mesa de regalos</div>
     <h2 class="title">Un detalle para los novios</h2>
@@ -491,7 +500,8 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- ÁLBUM -->
-  <section id="album" class="sec pad">
+  <section id="album" class="sec pad fdo">
+    <img class="adorno r" src="img/flor-4.webp" alt="" style="top:-10px;width:44%" onerror="this.remove()">
     <div class="eyebrow">Comparte</div>
     <h2 class="title">Álbum de fotos</h2>
     <p class="txt">Ayúdanos a guardar cada momento: sube aquí las fotos que tomes durante el evento.</p>
@@ -503,10 +513,11 @@ body.listo .flot{opacity:1;pointer-events:auto}
   </section>
 
   <!-- PIE -->
-  <section id="pie" class="pad">
-    <canvas class="lp-caida" data-sprites="img/caida-1.webp,img/caida-2.webp,img/caida-3.webp"></canvas>
+  <section id="pie" class="pad fdo">
+    <canvas class="lp-caida" data-sprites="img/caida-1.webp,img/caida-2.webp,img/caida-3.webp,img/caida-4.webp,img/caida-5.webp,img/caida-6.webp,img/caida-7.webp,img/caida-8.webp,img/caida-9.webp,img/caida-10.webp,img/caida-11.webp,img/caida-12.webp,img/caida-13.webp,img/caida-14.webp,img/caida-15.webp,img/caida-16.webp,img/caida-17.webp"></canvas>
     <div class="lp-niebla"></div>
     <img class="adorno l" src="img/flor-1.webp" alt="" style="bottom:20px;width:64%;transform:scaleX(-1)" onerror="this.remove()">
+    <img class="guirnalda" src="img/guirnalda.webp" alt="">
     <div class="eyebrow">Te esperamos</div>
     <p class="nm"><span class="lp-cascada lp-claro">Eduardo</span> <span class="y foil">&amp;</span> <span class="lp-cascada lp-claro">Analy</span></p>
     <p class="fecha" style="font:500 19px var(--serif);color:var(--ink-soft)">19 de diciembre de 2026 · Halachó, Yucatán</p>
@@ -533,9 +544,16 @@ body.listo .flot{opacity:1;pointer-events:auto}
 
   /* ── sobre ── */
   var sobre=$('#sobre'),abierto=false;
+  var sv=$('#sobreVid'),fin=false;
+  function finSobre(){if(fin)return;fin=true;
+    sobre.classList.add('abierto');document.body.classList.remove('locked');document.body.classList.add('listo');$('#portada').classList.add('on');
+    setTimeout(function(){sobre.style.display='none';try{sv.pause();sv.removeAttribute('src');sv.load()}catch(e){}},1100);setTimeout(autoScroll,2500)}
   function abrir(){if(abierto)return;abierto=true;sobre.classList.add('abriendo');
-    setTimeout(function(){sobre.classList.add('abierto');document.body.classList.remove('locked');document.body.classList.add('listo');$('#portada').classList.add('on');
-      setTimeout(function(){sobre.style.display='none'},1200);setTimeout(autoScroll,2500)},700)}
+    var p;try{sv.currentTime=0;p=sv.play()}catch(e){}
+    if(p&&p.catch)p.catch(function(){finSobre()});
+    sv.addEventListener('timeupdate',function(){if(sv.duration&&sv.currentTime>sv.duration-1.1)finSobre()});
+    sv.addEventListener('ended',finSobre);sv.addEventListener('error',finSobre);
+    setTimeout(finSobre,9000)}
   sobre.addEventListener('click',abrir);sobre.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')abrir()});
   if(location.hash||/[?&]noauto/.test(location.search)){/* sin sobre si llegan a una sección */}
 
