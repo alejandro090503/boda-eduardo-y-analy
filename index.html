@@ -364,7 +364,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
 .iti-row::before{content:"";position:absolute;left:-6%;right:-6%;top:6%;bottom:6%;z-index:-1;pointer-events:none;
   background:radial-gradient(48% 50% at 50% 50%,rgba(255,236,186,.55),transparent 72%);opacity:0;transform:scale(.6);transition:opacity 1.2s ease,transform 1.6s ease}
 .iti.fin .iti-row::before{opacity:1;transform:none}
-.iti.fin .iti-row:nth-of-type(1)::before{transition-delay:.15s}.iti.fin .iti-row:nth-of-type(2)::before{transition-delay:.35s}.iti.fin .iti-row:nth-of-type(3)::before{transition-delay:.55s}
+.iti.fin .iti-row:nth-of-type(1)::before{transition-delay:.15s}.iti.fin .iti-row:nth-of-type(2)::before{transition-delay:.35s}.iti.fin .iti-row:nth-of-type(3)::before{transition-delay:.55s}.iti.fin .iti-row:nth-of-type(4)::before{transition-delay:.75s}.iti.fin .iti-row:nth-of-type(5)::before{transition-delay:.95s}.iti.fin .iti-row:nth-of-type(6)::before{transition-delay:1.15s}
 .iti.fin .iti-row .e{text-shadow:0 0 16px rgba(242,210,122,.55);transition:text-shadow 1.2s ease .4s}
 #itinerario.fin .title{filter:drop-shadow(0 0 14px rgba(232,199,106,.55));transition:filter 1.4s ease .3s}
 .dc{gap:10px;max-width:480px;align-items:end}
@@ -414,6 +414,9 @@ body.listo .flot{opacity:1;pointer-events:auto}
 .iti-ico[src*="farol"]{transform-origin:50% 0;animation:icoPendulo 3.8s ease-in-out infinite}
 .iti-ico[src*="acta"]{animation:icoLevita 4.6s ease-in-out infinite -1.2s}
 .iti-ico[src*="copas"]{transform-origin:50% 90%;animation:icoBrindis 3.4s ease-in-out infinite -.6s}
+.iti-ico[src*="novios"]{animation:icoLevita 5s ease-in-out infinite -2s}
+.iti-ico[src*="cena"]{animation:icoLevita 4.2s ease-in-out infinite -.4s}
+.iti-ico[src*="guitarra"]{transform-origin:50% 90%;animation:icoBrindis 2.8s ease-in-out infinite -1.4s}
 @keyframes icoPendulo{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes icoLevita{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 @keyframes icoBrindis{0%,100%{transform:rotate(-4deg) translateY(0)}40%{transform:rotate(4deg) translateY(-3px)}70%{transform:rotate(-1deg) translateY(-5px)}}
@@ -450,7 +453,6 @@ body.listo .flot{opacity:1;pointer-events:auto}
   <section id="bienvenida" class="sec pad fdo">
     <canvas class="lp-caida fondo-petalos" data-n="7" data-sprites="img/caida-b1.webp,img/caida-b2.webp,img/caida-b3.webp,img/caida-b4.webp,img/caida-b5.webp,img/caida-b6.webp,img/caida-b7.webp,img/caida-b8.webp,img/caida-b9.webp,img/caida-b10.webp,img/caida-b11.webp,img/caida-b12.webp,img/caida-b13.webp,img/caida-b14.webp,img/caida-b15.webp,img/caida-b16.webp,img/caida-b17.webp"></canvas>
     <img class="adorno r" src="img/flor-1.webp" alt="" style="top:-40px;width:62%" onerror="this.remove()">
-    <div class="eyebrow">¡Nos casamos!</div>
     <div class="greca" aria-hidden="true"><i></i><svg viewBox="0 0 46 24"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7A4F0E"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#7A4F0E"/></linearGradient></defs><path d="M23 2l5 5-5 5-5-5zM23 12l5 5-5 5-5-5zM13 12l5-5 5 5-5 5zM33 12l-5-5-5 5 5 5zM4 12h7M35 12h7" fill="none" stroke="url(#gg)" stroke-width="1.6"/><rect x="21" y="10" width="4" height="4" fill="#B8202B" transform="rotate(45 23 12)"/></svg><i></i></div>
     <p class="txt txt-i">Hoy comenzamos una nueva historia, escrita con amor, confianza y sueños compartidos, queremos que seas parte de este capítulo tan especial en nuestras vidas.</p>
     <p class="nombres foil">Eduardo <span class="y">&amp;</span> Analy</p>
@@ -465,6 +467,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
     <div class="eyebrow">Dónde</div>
     <h2 class="title">Ubicaciones</h2>
     <div class="procesion lev">
+      <div class="lugar-foto"><img src="img/casa.webp" alt="Casa de la novia" loading="eager"></div>
       <div class="eyebrow">5:30 pm</div>
       <b>Salida de procesión de la Novia</b>
       <p class="data">Calle 20 #71B, San José<br>Halachó, Yucatán</p>
@@ -491,6 +494,9 @@ body.listo .flot{opacity:1;pointer-events:auto}
       <div class="iti-row"><div class="h">5:30<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/farol.webp" alt="">Salida de procesión de la Novia</div></div>
       <div class="iti-row"><div class="h">6:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/acta.webp" alt="">Ceremonia Civil</div></div>
       <div class="iti-row"><div class="h">6:45<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/copas.webp" alt="">Recepción</div></div>
+      <div class="iti-row"><div class="h">7:45<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/novios.webp" alt="">Entrada de novios</div></div>
+      <div class="iti-row"><div class="h">9:15<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/cena.webp" alt="">Cena</div></div>
+      <div class="iti-row"><div class="h">11:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/guitarra-trova.webp" alt="">Grupo Musical Sorpresa</div></div>
     </div>
   </section>
 
@@ -521,12 +527,8 @@ body.listo .flot{opacity:1;pointer-events:auto}
 
   <!-- REGALOS -->
   <section id="regalos" class="sec pad fdo">
-    <div class="eyebrow">Mesa de regalos</div>
-    <h2 class="title">Un detalle para los novios</h2>
-    <div class="card lev"><span class="fl" style="left:14%;top:10%"></span>
-      <p class="txt" style="max-width:32ch">Su compañía es el regalo más valioso para nosotros.<br>Si desean hacernos un obsequio, tendremos con mucho gusto una mesa para regalos físicos y un espacio destinado a la tradicional lluvia de sobres.</p>
-      <p class="txt txt-i" style="margin-top:8px">Gracias por ayudarnos a llenar de amor esta nueva etapa de nuestras vidas.</p>
-    </div>
+    <div class="eyebrow">Con cariño</div>
+    <h2 class="title">Regalos</h2>
     <div class="dones">
       <div class="don">
         <div class="don-ilu"><span class="don-halo"></span><img src="img/ico/mesa.webp" alt="Mesa de regalos"></div>
