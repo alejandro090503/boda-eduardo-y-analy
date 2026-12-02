@@ -56,6 +56,8 @@ function T(a){return a;}
   var estado=null,bloqueado=false,savedNames=[],ultimosQrs=null;
   var msgWrap=document.getElementById('rsvpMsgWrap');
   var msgEl=document.getElementById('rsvpMensaje');
+  var llegada='',llBtns=document.querySelectorAll('#rsvpLlegada [data-dia]');
+  llBtns.forEach(function(b){b.addEventListener('click',function(){llegada=b.dataset.dia;llBtns.forEach(function(x){x.classList.toggle('on',x===b)})})});
   function cerrado(){return frozen||!fechaLista||anulada||bloqueado;}
   function fijarFecha(iso,desdePanel){
     var lim=desdePanel?(iso?new Date(iso).getTime():null):RESPALDO;
@@ -269,7 +271,7 @@ function T(a){return a;}
           anular(['Esta invitaci\u00f3n ya no est\u00e1 disponible. Contacta a la familia.','This invitation is no longer available. Please contact the family.']);
           return;
         }
-        if(d.mensaje)msgEl.value=d.mensaje;
+        if(d.mensaje){var mm=/^Llega: ([^·]+?)(?: · |$)/.exec(d.mensaje);if(mm){llegada=mm[1];llBtns.forEach(function(x){x.classList.toggle('on',x.dataset.dia===llegada)})}msgEl.value=d.mensaje.replace(/^Llega: [^·]+?(?: · |$)/,'')}
         if(typeof d.pases==='number'&&d.pases>0&&d.pases<=20)pasesAsignados=d.pases;
         if(pasesAUsar>pasesAsignados)pasesAUsar=pasesAsignados;
         pintaEncabezado();
@@ -333,7 +335,7 @@ function T(a){return a;}
         estado:estado,
         pases_confirmados:estado==='confirmado'?nombres.length:0,
         nombres_confirmados:estado==='confirmado'?nombres:[],
-        mensaje:msgEl.value
+        mensaje:(llegada?'Llega: '+llegada+(msgEl.value.trim()?' · ':''):'')+msgEl.value
       })
     })
     .then(function(r){return r.json().catch(function(){return null;}).then(function(d){return {ok:r.ok,d:d};});})

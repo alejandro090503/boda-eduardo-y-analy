@@ -165,7 +165,8 @@ section{position:relative;isolation:isolate}
 .iti-row .h{font:500 34px/1 var(--bodoni);color:var(--ink-soft);text-align:right;transition:color .6s,text-shadow .6s}
 .iti-row .h em{font:italic 500 16px var(--bodoni);margin-left:4px;color:var(--cafe)}
 .iti-row .e{font:600 19px/1.3 var(--serif);text-align:left;color:var(--ink)}
-.iti-row:nth-child(even) .h{order:3;text-align:left}.iti-row:nth-child(even) .e{order:1;text-align:right}.iti-row:nth-child(even) .dot{order:2}
+.iti-row.par .h{order:3;text-align:left}.iti-row.par .e{order:1;text-align:right}.iti-row.par .dot{order:2}
+.iti-dia{position:relative;z-index:2;text-align:center;padding:26px 0 4px}.iti-dia span{display:inline-block;padding:7px 18px;background:var(--paper);border:1px solid rgba(153,101,21,.35);font:400 30px/1 var(--script);color:var(--gold-deep)}
 .iti-row .dot{width:13px;height:13px;margin:auto;border-radius:50%;background:var(--paper);border:1.5px solid var(--gold-deep);position:relative;z-index:2;transition:box-shadow .6s,background .6s}
 .iti-row.lit .dot{background:radial-gradient(circle at 38% 32%,#fff 0 25%,#F2D27A 55%,#C9962E);box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(212,175,55,.8),0 0 16px 4px rgba(232,199,106,.7)}
 .iti-row.lit .h{color:var(--gold-deep);text-shadow:0 0 14px rgba(232,199,106,.45)}
@@ -251,6 +252,7 @@ section{position:relative;isolation:isolate}
 .rsvp-fields input:focus,#rsvpMensaje:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
 .rsvp-fields input.rsvp-input-falta{border-color:#A3201B!important;box-shadow:0 0 0 3px rgba(163,32,27,.16)}
 .rsvp-msg{display:none;margin:6px 0 4px}
+.rsvp-llegada{margin:18px 0 6px;text-align:center}.rsvp-llegada label{display:block;margin-bottom:8px}
 #rsvpMensaje{min-height:88px;resize:vertical;font-family:var(--serif);font-size:18px}
 .btn-wa{display:flex;width:100%;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border:1px solid var(--gold-dd);cursor:pointer;
   background:linear-gradient(180deg,#5A3A1E,#3E2410);color:var(--champ);font:600 13px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,236,190,.35),0 10px 22px -12px rgba(74,44,23,.8)}
@@ -406,7 +408,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
 
 /* ─────── íconos ilustrados (Gemini) ─────── */
 .iti-ico{display:block;width:62px;height:62px;object-fit:contain;margin:0 0 8px;filter:drop-shadow(0 6px 8px rgba(74,44,23,.18))}
-.iti-row:nth-child(even) .iti-ico{margin-left:auto}
+.iti-row.par .iti-ico{margin-left:auto}
 .iti.fin .iti-ico{filter:drop-shadow(0 0 12px rgba(242,210,122,.75))}
 
 /* íconos del itinerario: movimiento sutil, cada uno a su manera */
@@ -481,6 +483,12 @@ body.listo .flot{opacity:1;pointer-events:auto}
       <p class="data">Calle 15, Barrio Mejorada<br>Halachó, Yucatán</p>
       <a class="btn" href="https://www.google.com/maps/place/Malacan+Villa.,+C.+15,+Mejorada,+97830+Halach%C3%B3,+Yuc./data=!4m2!3m1!1s0x85f883fad3583c09:0x24f37438340a45f5" target="_blank" rel="noopener">Ver ubicación</a>
     </div>
+    <div class="procesion lev" style="animation-delay:-1.5s">
+      <div class="eyebrow">Domingo 20 · 1:00 pm</div>
+      <b>Recalentado</b>
+      <p class="data">Local La Mansión<br>Calle 25, La Soledad<br>Halachó, Yucatán</p>
+      <a class="btn" href="https://www.google.com/maps/place/Local+la+mansi%C3%B3n,+C.+25,+La+Soledad,+97830+Halach%C3%B3,+Yuc./data=!4m2!3m1!1s0x85f8850013f88ec5:0x7a896ec6a8689182" target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
   </section>
 
   <!-- ITINERARIO -->
@@ -491,12 +499,17 @@ body.listo .flot{opacity:1;pointer-events:auto}
     <h2 class="title">Itinerario</h2>
     <div class="iti" id="iti">
       <div class="rail"></div><div class="fill"></div><div class="head"></div>
+      <div class="iti-dia"><span>Viernes 18</span></div>
+      <div class="iti-row"><div class="h">8:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/cena.webp" alt="">Pedida yucateca y cena</div></div>
+      <div class="iti-dia"><span>Sábado 19</span></div>
       <div class="iti-row"><div class="h">5:30<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/farol.webp" alt="">Salida de procesión de la Novia</div></div>
       <div class="iti-row"><div class="h">6:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/acta.webp" alt="">Ceremonia Civil</div></div>
       <div class="iti-row"><div class="h">6:45<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/copas.webp" alt="">Recepción</div></div>
       <div class="iti-row"><div class="h">7:45<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/novios.webp" alt="">Entrada de novios</div></div>
       <div class="iti-row"><div class="h">9:15<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/cena.webp" alt="">Cena</div></div>
       <div class="iti-row"><div class="h">11:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/guitarra-trova.webp" alt="">Grupo Musical Sorpresa</div></div>
+      <div class="iti-dia"><span>Domingo 20</span></div>
+      <div class="iti-row"><div class="h">1:00<em>pm</em></div><div class="dot"></div><div class="e"><img class="iti-ico" src="img/ico/copas.webp" alt="">Recalentado</div></div>
     </div>
   </section>
 
@@ -569,6 +582,10 @@ body.listo .flot{opacity:1;pointer-events:auto}
           <p class="rsvp-contador-pie" id="rsvpContadorPie"></p>
         </div>
         <div class="rsvp-fields" id="rsvpFields" style="display:none"></div>
+        <div class="rsvp-llegada" id="rsvpLlegada">
+          <label>¿Qué día llegan?</label>
+          <div class="rsvp-toggle"><button class="rsvp-toggle-btn" type="button" data-dia="Viernes 18">Viernes 18</button><button class="rsvp-toggle-btn" type="button" data-dia="Sábado 19">Sábado 19</button></div>
+        </div>
         <div class="rsvp-msg" id="rsvpMsgWrap">
           <label for="rsvpMensaje">Un mensaje para los novios (opcional)</label>
           <textarea id="rsvpMensaje" rows="3" maxlength="1000" placeholder="Unas palabras para Eduardo y Analy…"></textarea>
@@ -734,7 +751,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   /* F */
   var rv=$('#rv'),rvSec=rv&&$('#ubicacion');
   /* itinerario */
-  var iti=$('#iti'),itiRows=$$('.iti-row',iti),ip=0;
+  var iti=$('#iti'),itiRows=$$('.iti-row',iti),ip=0;itiRows.forEach(function(r,i){if(i%2)r.classList.add('par')});
 
   function vis(el){var r=el.getBoundingClientRect();return r.bottom>-200&&r.top<innerHeight+200}
   function frame(t){
