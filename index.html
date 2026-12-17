@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>/* ELYSIUM NOMBRE ACTUAL: si renombraron la invitación en el panel, el link enviado trae el nombre viejo; se muestra el actual */
+(function(){if(!window.fetch)return;var f0=window.fetch;
+function cambiar(a,b){function pasa(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),t,l=[];while((t=w.nextNode()))if(t.nodeValue.indexOf(a)>-1&&t.nodeValue.indexOf(b)<0)l.push(t);l.forEach(function(t){t.nodeValue=t.nodeValue.split(a).join(b)})}
+function ini(){pasa();var mo=new MutationObserver(pasa);mo.observe(document.body,{childList:true,subtree:true,characterData:true});setTimeout(function(){mo.disconnect()},30000)}
+if(document.body)ini();else document.addEventListener('DOMContentLoaded',ini)}
+window.fetch=function(u,o){var p=f0.apply(this,arguments);try{var s=typeof u==='string'?u:(u&&u.url)||'';var m=/\/api\/confirmar\?(?:[^#]*&)?nombre=([^&#]*)/.exec(s);
+if(m&&!(o&&o.method&&String(o.method).toUpperCase()!=='GET')){var viejo=decodeURIComponent(m[1].replace(/\+/g,' ')).trim();
+p.then(function(r){return r.clone().json()}).then(function(d){var n=d&&d.invitado&&d.invitado.nombre;n=n&&String(n).trim();if(n&&viejo&&n.toLowerCase()!==viejo.toLowerCase())cambiar(viejo,n)}).catch(function(){})}}catch(e){}return p}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eduardo &amp; Analy · 19 de diciembre de 2026</title>
